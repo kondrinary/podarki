@@ -1,0 +1,255 @@
+:root {
+  --red: #d71935;
+  --red-dark: #9e1024;
+  --pink: #f7dbe1;
+  --cream: #fff9f3;
+  --gold: #d4a13b;
+  --gold-soft: #ffe39a;
+  --ink: #331018;
+  --muted: #8f6670;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(145deg, #fff8ef 0%, #f8dfe4 100%);
+  overflow-x: hidden;
+}
+
+.page-shell {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 18px 14px;
+}
+
+.gift-card {
+  width: min(100%, 590px);
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid rgba(212, 161, 59, 0.55);
+  border-radius: 24px;
+  background: rgba(255, 249, 243, 0.92);
+}
+
+h1 {
+  max-width: 500px;
+  margin: 0;
+  font-size: clamp(1.32rem, 3.3vw, 2.15rem);
+  line-height: 1.08;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.wheel-stage {
+  position: relative;
+  width: min(82vw, 430px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.wheel-rotor {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 10px solid var(--gold);
+  border-radius: 50%;
+  background: var(--gold-soft);
+  transform: rotate(0deg);
+  will-change: transform;
+}
+
+.wheel-rotor.is-idle {
+  animation: idle-rock 3.6s ease-in-out infinite;
+}
+
+#wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: block;
+}
+
+.pointer {
+  position: absolute;
+  z-index: 4;
+  top: -6px;
+  width: 46px;
+  height: 62px;
+  background: var(--gold);
+  clip-path: polygon(50% 100%, 3% 0, 97% 0);
+}
+
+.hub {
+  position: absolute;
+  z-index: 3;
+  width: 18%;
+  aspect-ratio: 1;
+  border: 8px solid var(--gold);
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.spin-button,
+.modal__button {
+  min-height: 54px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 30px;
+  color: white;
+  background: var(--red);
+  font: inherit;
+  font-size: 1.02rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    opacity 160ms ease,
+    background-color 160ms ease;
+}
+
+.spin-button:hover,
+.modal__button:hover {
+  background: var(--red-dark);
+  transform: translateY(-1px);
+}
+
+.spin-button:active,
+.modal__button:active {
+  transform: translateY(0);
+}
+
+.spin-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.status {
+  min-height: 1.3em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(49, 5, 15, 0.48);
+}
+
+.modal__panel {
+  position: relative;
+  width: min(100%, 440px);
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: clamp(28px, 7vw, 42px);
+  border: 1px solid rgba(212, 161, 59, 0.7);
+  border-radius: 24px;
+  background: var(--cream);
+  text-align: center;
+  animation: modal-pop 260ms ease-out;
+}
+
+.modal__gift {
+  margin: 0;
+  color: var(--red-dark);
+  font-size: clamp(1.45rem, 5vw, 2.15rem);
+  font-weight: 850;
+  line-height: 1.14;
+}
+
+@keyframes idle-rock {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 560px) {
+  .page-shell {
+    padding: 14px;
+  }
+
+  .gift-card {
+    gap: 12px;
+    border-radius: 20px;
+    padding-inline: 14px;
+  }
+
+  .wheel-stage {
+    width: min(84vw, 350px);
+  }
+
+  .wheel-rotor {
+    border-width: 8px;
+  }
+
+  .pointer {
+    width: 38px;
+    height: 52px;
+  }
+
+  .hub {
+    border-width: 6px;
+  }
+
+  .spin-button,
+  .modal__button {
+    width: min(100%, 320px);
+    padding-inline: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
